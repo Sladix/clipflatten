@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vpype-clipflatten"
+version = "0.1.0"
+description = "Vpype plugin to clip paths to a polygon region"
+authors = [{ name = "Antoine", email = "you@example.com" }]
+requires-python = ">=3.10"
+dependencies = ["vpype>=1.14", "shapely>=2.0", "svgpathtools"]
+
+[project.entry-points."vpype.plugins"]
+clipflatten = "vpype_clipflatten:clipflatten"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vpype_clipflatten"]
